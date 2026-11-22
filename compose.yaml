@@ -1,0 +1,12 @@
+services:
+  litellm:
+    image: ${LITELLM_IMAGE:?Set LITELLM_IMAGE in .env}
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./infra/litellm/config.yaml:/app/config.yaml:ro
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?Set OPENROUTER_API_KEY in .env}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:?Set OPENROUTER_MODEL in .env}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY in .env}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
