@@ -9,4 +9,6 @@ __pycache__/
 .DS_Store
 node_modules/
 frontend/dist/
-data/
+knowledge-base/
+docs/
+AGENTS.md
